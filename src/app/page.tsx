@@ -2150,6 +2150,7 @@ export default function Home() {
                         type="text"
                         className="editableNameInput"
                         value={selected.displayName}
+                        size={Math.min(36, Math.max(6, (selected.displayName || "").length + 1))}
                         onChange={(e) => updateSelected({ displayName: e.target.value } as Partial<Candidate>)}
                         aria-label="Edit Candidate Name"
                         title="Click to edit name"

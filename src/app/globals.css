@@ -4265,3 +4265,9 @@ body {
   .reviewActionsRow { flex-wrap: wrap; }
   .cvHeaderMain { flex-direction: column; }
 }
+
+/* Fixes after first look */
+.editableNameInput { width: auto !important; max-width: 460px; }
+.sidebarFooter { flex-direction: row !important; align-items: center !important; justify-content: space-between !important; }
+.sidebarFooter .userInfo { min-width: 0; display: flex; align-items: center; gap: 6px; }
+.sidebarFooter .logoutBtn { flex-shrink: 0; }
