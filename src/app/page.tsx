@@ -45,6 +45,7 @@ import {
 } from "../lib/cvParser";
 import { CandidateMessage } from "../lib/db";
 import TataCvPreview from "./components/TataCvPreview";
+import SendCvToClientModal from "./components/SendCvToClientModal";
 
 type ReviewAction =
   | "accepted"
@@ -85,6 +86,9 @@ export type Candidate = {
   qualifications?: string[];
   qualificationRank?: number;
   qualificationDetail?: string;
+  totalExperience?: string;
+  noticePeriod?: string;
+  expectedBudget?: string;
 };
 
 const statusLabel: Record<Candidate["status"], string> = {
@@ -443,6 +447,7 @@ export default function Home() {
 
   const [showWhatsAppModal, setShowWhatsAppModal] = useState(false);
   const [showEmailModal, setShowEmailModal] = useState(false);
+  const [showClientCvModal, setShowClientCvModal] = useState(false);
   const [whatsAppPhone, setWhatsAppPhone] = useState("");
   const [whatsAppMessage, setWhatsAppMessage] = useState("");
   const [whatsAppTemplate, setWhatsAppTemplate] = useState<"shortlisted" | "interview" | "documents" | "custom">("shortlisted");
@@ -2373,6 +2378,17 @@ export default function Home() {
                   <span>{selected.email ? selected.email : "Email"}</span>
                 </button>
 
+                {/* Send CV to Client (from Nestki ID) */}
+                <button
+                  type="button"
+                  className="contactChip email"
+                  onClick={() => setShowClientCvModal(true)}
+                  title="Send this CV to a client from the Nestki ID"
+                >
+                  <Send size={13} />
+                  <span>Send to Client</span>
+                </button>
+
                 {/* Recruiter Dispatch Badge */}
                 <span className="linkedDispatchBadge" title="Recruiter dispatch line linked to candidate communications">
                   <Phone size={10} /> Line: <strong>{RECRUITER_WHATSAPP_NUMBER}</strong>
@@ -2658,6 +2674,15 @@ export default function Home() {
                 >
                   <Mail size={14} /> Email
                 </button>
+                <button
+                  className="actionBtn email"
+                  onClick={() => setShowClientCvModal(true)}
+                  type="button"
+                  title={`Send ${selected.displayName}'s CV to a client from the Nestki ID`}
+                  style={{ background: "#1e3a8a", color: "#fff", borderColor: "#1e3a8a" }}
+                >
+                  <Send size={14} /> Send to Client
+                </button>
                 <button className="actionBtn accept" onClick={() => submitAction("accepted")} type="button">
                   <Check size={14} /> Accept
                 </button>
@@ -2938,6 +2963,25 @@ export default function Home() {
             </div>
           </div>
         </div>
+      )}
+
+      {showClientCvModal && selected && (
+        <SendCvToClientModal
+          candidate={selected}
+          userEmail={userEmail || ""}
+          onClose={() => setShowClientCvModal(false)}
+          onToast={setToast}
+          onSent={(changes, logEntry) => {
+            // Server already saved these; mirror them locally
+            setCandidates((prev) =>
+              prev.map((c) =>
+                c.id === selected.id
+                  ? { ...c, ...changes, messages: [...(c.messages || []), logEntry] }
+                  : c,
+              ),
+            );
+          }}
+        />
       )}
 
       {toast && (

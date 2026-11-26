@@ -59,6 +59,9 @@ export interface DbCandidate {
   qualifications?: string[];
   qualificationRank?: number;
   qualificationDetail?: string;
+  totalExperience?: string;
+  noticePeriod?: string;
+  expectedBudget?: string;
 }
 
 interface DbData {
