@@ -1737,9 +1737,9 @@ export default function Home() {
             </div>
           ) : (
             <>
-              <Upload size={22} />
-              <span>{isDragging ? "Drop CV files here" : "Upload CV files (Bulk)"}</span>
-              <small>PDF, DOC, DOCX, TXT, RTF • Drag & drop supported</small>
+              <Upload size={16} />
+              <span>{isDragging ? "Drop CV files here" : "Upload CVs"}</span>
+              <small>or drag & drop · PDF, DOC, DOCX</small>
               <input
                 accept=".pdf,.doc,.docx,.txt,.rtf,.md"
                 multiple
@@ -1774,8 +1774,7 @@ export default function Home() {
 
         {/* Project Filter Section */}
         <div className="projectFilterSection">
-          <label className="field">
-            <span>Filter by Project</span>
+          <div className="field">
             <div className="projectFilterSelectWrapper">
               <select
                 value={selectedProjectFilter}
@@ -1807,7 +1806,7 @@ export default function Home() {
                 </button>
               )}
             </div>
-          </label>
+          </div>
           
           {showProjectEditor && (
             <div className="projectManagerBox">
@@ -1867,28 +1866,6 @@ export default function Home() {
           </button>
         </div>
 
-        {/* Qualification Sort Control */}
-        <div className="queueSortBar">
-          <div className="sortDropdownWrapper">
-            <ArrowUpDown size={13} className="sortDropdownIcon" />
-            <select
-              value={sortOption}
-              onChange={(e) => setSortOption(e.target.value as any)}
-              className="sortSelect"
-              title="Sort CVs by qualification or date"
-              aria-label="Sort CVs by qualification or date"
-            >
-              <option value="default">Sort: Newest Uploaded</option>
-              <option value="qual_highest">🎓 Highest Qualification (Ph.D &gt; Masters &gt; Degree &gt; Diploma &gt; ITI)</option>
-              <option value="degree_first">🎓 Degree First (B.Tech / B.E. at top)</option>
-              <option value="diploma_first">📜 Diploma First (Diploma holders at top)</option>
-              <option value="pg_first">🎓 M.Tech / Post Graduate First</option>
-              <option value="iti_first">🛠️ ITI / Vocational First</option>
-              <option value="name_asc">🔤 Candidate Name (A to Z)</option>
-            </select>
-          </div>
-        </div>
-
         {/* Qualification Filter Pills */}
         <div className="qualFilterPills" role="tablist" aria-label="Filter by Qualification">
           <button
@@ -1905,7 +1882,7 @@ export default function Home() {
             onClick={() => setQualificationFilter("Degree")}
             title="Bachelor Degree holders (B.Tech, B.E., B.Sc)"
           >
-            🎓 Degree <span className="qualPillCount">{qualificationCounts.degree}</span>
+            Degree <span className="qualPillCount">{qualificationCounts.degree}</span>
           </button>
           <button
             type="button"
@@ -1913,7 +1890,7 @@ export default function Home() {
             onClick={() => setQualificationFilter("Diploma")}
             title="Diploma / Polytechnic holders"
           >
-            📜 Diploma <span className="qualPillCount">{qualificationCounts.diploma}</span>
+            Diploma <span className="qualPillCount">{qualificationCounts.diploma}</span>
           </button>
           <button
             type="button"
@@ -1921,7 +1898,7 @@ export default function Home() {
             onClick={() => setQualificationFilter("Post Graduate")}
             title="Master degree / Post Graduate holders (M.Tech, MBA, Ph.D)"
           >
-            🎓 Masters <span className="qualPillCount">{qualificationCounts.pg}</span>
+            Masters <span className="qualPillCount">{qualificationCounts.pg}</span>
           </button>
           <button
             type="button"
@@ -1929,7 +1906,7 @@ export default function Home() {
             onClick={() => setQualificationFilter("ITI")}
             title="ITI Trade Certificate holders"
           >
-            🛠️ ITI <span className="qualPillCount">{qualificationCounts.iti}</span>
+            ITI <span className="qualPillCount">{qualificationCounts.iti}</span>
           </button>
           {qualificationCounts.other > 0 && (
             <button
@@ -1945,7 +1922,7 @@ export default function Home() {
 
         <div className="queueHeader" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span className="sectionLabel">
-            CV Queue ({filtered.length}):
+            {filtered.length.toLocaleString("en-IN")} {filtered.length === 1 ? "CV" : "CVs"}
             {qualificationFilter !== "All" && (
               <span className="qualActiveFilterBadge">
                 {qualificationFilter}
@@ -1957,6 +1934,24 @@ export default function Home() {
               </span>
             )}
           </span>
+          <div className="sortDropdownWrapper">
+            <ArrowUpDown size={12} className="sortDropdownIcon" />
+            <select
+              value={sortOption}
+              onChange={(e) => setSortOption(e.target.value as any)}
+              className="sortSelect"
+              title="Sort CVs"
+              aria-label="Sort CVs"
+            >
+              <option value="default">Newest first</option>
+              <option value="qual_highest">Highest qualification</option>
+              <option value="degree_first">Degree first</option>
+              <option value="diploma_first">Diploma first</option>
+              <option value="pg_first">Post-graduate first</option>
+              <option value="iti_first">ITI first</option>
+              <option value="name_asc">Name A–Z</option>
+            </select>
+          </div>
           {userEmail === "admin@cvreview.com" && candidates.length > 0 && (
             <button
               onClick={handleClearAllCandidates}
@@ -2001,93 +1996,37 @@ export default function Home() {
                     <span className="candidateRowName" title={candidate.displayName}>
                       {candidate.displayName}
                     </span>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
-                      <span className="fileFormatTag">
-                        {candidate.fileName.split(".").pop()?.toUpperCase() || "CV"}
-                      </span>
-                      <button
-                        type="button"
-                        className="quickActionIconBtn whatsapp"
-                        title={candidate.phone ? `WhatsApp ${formatPhoneDisplay(candidate.phone)} (via ${RECRUITER_WHATSAPP_NUMBER})` : `WhatsApp Candidate (via ${RECRUITER_WHATSAPP_NUMBER})`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openWhatsAppDialog(candidate);
-                        }}
-                      >
-                        <MessageCircle size={12} />
-                      </button>
-                      <button
-                        type="button"
-                        className="quickActionIconBtn email"
-                        title={candidate.email ? `Email ${candidate.email}` : "Email Candidate"}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openEmailDialog(candidate);
-                        }}
-                      >
-                        <Mail size={12} />
-                      </button>
-                    </div>
+                    <span
+                      className={`statusDot ${candidate.status}`}
+                      title={statusLabel[candidate.status]}
+                    />
                   </div>
                   <div className="candidateRowMeta" title={candidate.fileName}>
-                    {candidate.fileName}
+                    {[
+                      getShortQualLabel(candidate.qualification),
+                      candidate.discipline,
+                      candidate.project || "No project",
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
                     {userEmail === "admin@cvreview.com" && candidate.uploaderEmail && (
-                      <> · by {candidate.uploaderEmail.replace("@cvreview.com", "").replace("@company.com", "")}</>
+                      <> · by {candidate.uploaderEmail.split("@")[0]}</>
                     )}
                   </div>
-                  <div className="rowBadges">
-                    {/* Primary Qualification Tag */}
-                    <span
-                      className={`badge qualBadge ${candidate.qualificationType?.toLowerCase().replace(/[^a-z0-9]/g, "") || "other"}`}
-                      title={`Qualification: ${candidate.qualification || "Unspecified"}${candidate.qualificationDetail ? ` — ${candidate.qualificationDetail}` : ""}`}
-                    >
-                      {candidate.qualificationType === "Diploma" ? "📜 " : candidate.qualificationType === "ITI" ? "🛠️ " : "🎓 "}
-                      {getShortQualLabel(candidate.qualification)}
-                    </span>
-                    {/* Secondary Qualification Badge if lateral Diploma */}
-                    {candidate.qualifications?.includes("Diploma") && candidate.qualificationType !== "Diploma" && (
-                      <span className="badge qualBadge diplomaSub" title="Candidate also holds an Engineering/Polytechnic Diploma">
-                        + Diploma
-                      </span>
-                    )}
-                    {/* Secondary Qualification Badge if ITI */}
-                    {candidate.qualifications?.includes("ITI") && candidate.qualificationType !== "ITI" && (
-                      <span className="badge qualBadge itiSub" title="Candidate also holds ITI Trade Certificate">
-                        + ITI
-                      </span>
-                    )}
-                    <span className="badge projectBadge" title={candidate.project || "Reliance TL project"}>
-                      {candidate.project || "Reliance TL project"}
-                    </span>
-                    {candidate.industry && (
-                      <span className="badge industryBadge" title={`Industry: ${candidate.industry}`}>
-                        {candidate.industry}
-                      </span>
-                    )}
-                    <span className={`badge ${candidate.discipline.toLowerCase().replace(/[^a-z0-9]/g, "")}`} title={`Discipline: ${candidate.discipline}`}>
-                      {candidate.discipline}
-                    </span>
-                    {candidate.phone && (
-                      <span className="badge phoneBadge" title={`WhatsApp: ${formatPhoneDisplay(candidate.phone)}`}>
-                        <Phone size={8} style={{ marginRight: 2 }} /> {formatPhoneDisplay(candidate.phone)}
-                      </span>
-                    )}
-                    {candidate.messages && candidate.messages.length > 0 && (
-                      <span className="badge commCountBadge" title={`${candidate.messages.length} communication messages mapped against this CV`}>
-                        <MessageCircle size={8} style={{ marginRight: 2 }} /> {candidate.messages.length}
-                      </span>
-                    )}
-                    {(candidate.status === "accepted_with_comments" || candidate.status === "comments_only" || candidate.comments) ? (
-                      <span className="badge queueCommentBubble" title={candidate.comments || "Commented"}>
-                        <MessageSquare size={9} />
-                      </span>
-                    ) : null}
-                    {candidate.status === "accepted" ? (
-                      <span className="badge queueAcceptBubble" title="Accepted">
-                        <CheckCircle2 size={9} />
-                      </span>
-                    ) : null}
-                  </div>
+                  {((candidate.messages?.length || 0) > 0 || candidate.comments) && (
+                    <div className="rowSignals">
+                      {(candidate.messages?.length || 0) > 0 && (
+                        <span title={`${candidate.messages!.length} messages logged`}>
+                          <MessageCircle size={11} /> {candidate.messages!.length}
+                        </span>
+                      )}
+                      {candidate.comments && (
+                        <span title={candidate.comments}>
+                          <MessageSquare size={11} /> Comment
+                        </span>
+                      )}
+                    </div>
+                  )}
                   {query.trim() && (
                     (() => {
                       const snippet = getMatchSnippet(candidate.rawText, query);
@@ -2189,8 +2128,8 @@ export default function Home() {
 
         <div className="topbar">
           <div>
-            <p className="eyebrow">{userEmail === "admin@cvreview.com" ? "HR Administrator Console" : "Customer Review Console"}</p>
-            <h2>{selected ? selected.displayName : "Upload CVs to begin"}</h2>
+            <p className="eyebrow">{userEmail === "admin@cvreview.com" ? "Admin console" : "Review console"}</p>
+            {!selected && <h2>Upload CVs to begin</h2>}
           </div>
           <div className="metric">
             <CheckCircle2 size={18} />
@@ -2203,40 +2142,65 @@ export default function Home() {
           <div className="verticalReviewLayout">
             {/* Top bar: status badge + Open / Download / Remove */}
             <div className="cvTopBar">
-              <div className="cvTopBarLeft">
-                <div className="editableNameWrapper" title="Click to edit candidate name">
-                  <input
-                    type="text"
-                    className="editableNameInput"
-                    value={selected.displayName}
-                    onChange={(e) => updateSelected({ displayName: e.target.value } as Partial<Candidate>)}
-                    aria-label="Edit Candidate Name"
-                    title="Click to edit name"
-                  />
-                  <Pencil size={12} style={{ color: "var(--muted)", marginLeft: "-22px", pointerEvents: "none", opacity: 0.5 }} />
+              <div className="cvHeaderMain">
+                <div className="cvHeaderIdentity">
+                  <div className="cvHeaderNameRow">
+                    <div className="editableNameWrapper" title="Click to edit candidate name">
+                      <input
+                        type="text"
+                        className="editableNameInput"
+                        value={selected.displayName}
+                        onChange={(e) => updateSelected({ displayName: e.target.value } as Partial<Candidate>)}
+                        aria-label="Edit Candidate Name"
+                        title="Click to edit name"
+                      />
+                      <Pencil size={12} className="editNameIcon" />
+                    </div>
+                    <span className={`badge statusPill ${selected.status}`}>{statusLabel[selected.status]}</span>
+                    {selected.reviewer && selected.reviewer !== userEmail && (
+                      <span className="reviewerTag">by {selected.reviewer}</span>
+                    )}
+                  </div>
+                  <div className="cvHeaderContact">
+                    {selected.phone && (
+                      <span><Phone size={12} /> {formatPhoneDisplay(selected.phone)}</span>
+                    )}
+                    {selected.email && (
+                      <span><Mail size={12} /> {selected.email}</span>
+                    )}
+                    <span className="cvHeaderFile" title={selected.fileName}>
+                      <FileText size={12} /> {selected.fileName}
+                    </span>
+                  </div>
                 </div>
-                <span className="fileFormatTag" title={`Original file: ${selected.fileName}`}>
-                  {selected.fileName.split(".").pop()?.toUpperCase() || "CV"}
-                </span>
-                <span className={`badge ${selected.status}`}>{statusLabel[selected.status]}</span>
-                {selected.reviewer && selected.reviewer !== userEmail && (
-                  <span className="reviewerTag">Reviewed by {selected.reviewer}</span>
-                )}
-                
-                {/* Project Tag Editor */}
-                <div className="projectDropdownWrapper">
-                  <select
-                    value={selected.project || ""}
-                    onChange={(e) => updateSelected({ project: e.target.value } as Partial<Candidate>)}
-                    className="candidateProjectSelect"
+                <div className="cvHeaderActions">
+                  <button
+                    type="button"
+                    className="headerIconBtn"
+                    onClick={() => openWhatsAppDialog(selected)}
+                    title={`WhatsApp ${selected.phone ? formatPhoneDisplay(selected.phone) : "candidate"} (via ${RECRUITER_WHATSAPP_NUMBER})`}
                   >
-                    <option value="">No Project</option>
-                    {projects.map((p) => (
-                      <option key={p} value={p}>{p}</option>
-                    ))}
-                  </select>
+                    <MessageCircle size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    className="headerIconBtn"
+                    onClick={() => openEmailDialog(selected)}
+                    title={`Email ${selected.email || "candidate"}`}
+                  >
+                    <Mail size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    className="headerPrimaryBtn"
+                    onClick={() => setShowClientCvModal(true)}
+                    title="Send this CV to a client from the Nestki ID"
+                  >
+                    <Send size={14} /> Send to Client
+                  </button>
                 </div>
-
+              </div>
+              <div className="cvTopBarLeft cvHeaderTags">
                 {/* Qualification Tag & Editor */}
                 <div className="tagEditorWrapper">
                   <button
@@ -2341,6 +2305,20 @@ export default function Home() {
                   )}
                 </div>
 
+                {/* Project Tag Editor */}
+                <div className="projectDropdownWrapper">
+                  <select
+                    value={selected.project || ""}
+                    onChange={(e) => updateSelected({ project: e.target.value } as Partial<Candidate>)}
+                    className="candidateProjectSelect"
+                  >
+                    <option value="">No Project</option>
+                    {projects.map((p) => (
+                      <option key={p} value={p}>{p}</option>
+                    ))}
+                  </select>
+                </div>
+
                 {/* Industry Tag Editor */}
                 <div className="projectDropdownWrapper">
                   <select
@@ -2356,44 +2334,7 @@ export default function Home() {
                   </select>
                 </div>
 
-                {/* WhatsApp Quick Trigger */}
-                <button
-                  type="button"
-                  className="contactChip whatsapp"
-                  onClick={() => openWhatsAppDialog(selected)}
-                  title={`WhatsApp candidate ${selected.phone ? `(${selected.phone})` : ""} via recruiter line ${RECRUITER_WHATSAPP_NUMBER}`}
-                >
-                  <MessageCircle size={13} />
-                  <span>{selected.phone ? formatPhoneDisplay(selected.phone) : "WhatsApp"}</span>
-                </button>
-
-                {/* Email Quick Trigger */}
-                <button
-                  type="button"
-                  className="contactChip email"
-                  onClick={() => openEmailDialog(selected)}
-                  title={`Email candidate ${selected.email ? `(${selected.email})` : ""}`}
-                >
-                  <Mail size={13} />
-                  <span>{selected.email ? selected.email : "Email"}</span>
-                </button>
-
-                {/* Send CV to Client (from Nestki ID) */}
-                <button
-                  type="button"
-                  className="contactChip email"
-                  onClick={() => setShowClientCvModal(true)}
-                  title="Send this CV to a client from the Nestki ID"
-                >
-                  <Send size={13} />
-                  <span>Send to Client</span>
-                </button>
-
-                {/* Recruiter Dispatch Badge */}
-                <span className="linkedDispatchBadge" title="Recruiter dispatch line linked to candidate communications">
-                  <Phone size={10} /> Line: <strong>{RECRUITER_WHATSAPP_NUMBER}</strong>
-                </span>
-
+                
               </div>
             </div>
 
@@ -2651,49 +2592,24 @@ export default function Home() {
               <div className="reviewCommentsArea">
                 <textarea
                   onChange={(event) => updateSelected({ comments: event.target.value })}
-                  placeholder="Add review comments or decision rationale..."
+                  placeholder="Add a review comment…"
                   value={selected.comments || ""}
                   rows={1}
                   className="compactCommentTextarea"
                 />
               </div>
               <div className="reviewActionsRow">
-                <button
-                  className="actionBtn whatsapp"
-                  onClick={() => openWhatsAppDialog(selected)}
-                  type="button"
-                  title={`WhatsApp ${selected.displayName} (Recruiter line: ${RECRUITER_WHATSAPP_NUMBER})`}
-                >
-                  <MessageCircle size={14} /> WhatsApp
+                <button className="actionBtn danger" onClick={() => submitAction("rejected")} type="button">
+                  <X size={14} /> Reject
                 </button>
-                <button
-                  className="actionBtn email"
-                  onClick={() => openEmailDialog(selected)}
-                  type="button"
-                  title={`Send Email to ${selected.displayName}`}
-                >
-                  <Mail size={14} /> Email
+                <button className="actionBtn commentsOnly" onClick={() => submitAction("comments_only")} type="button">
+                  Comment only
                 </button>
-                <button
-                  className="actionBtn email"
-                  onClick={() => setShowClientCvModal(true)}
-                  type="button"
-                  title={`Send ${selected.displayName}'s CV to a client from the Nestki ID`}
-                  style={{ background: "#1e3a8a", color: "#fff", borderColor: "#1e3a8a" }}
-                >
-                  <Send size={14} /> Send to Client
+                <button className="actionBtn acceptComments" onClick={() => submitAction("accepted_with_comments")} type="button">
+                  Accept with comments
                 </button>
                 <button className="actionBtn accept" onClick={() => submitAction("accepted")} type="button">
                   <Check size={14} /> Accept
-                </button>
-                <button className="actionBtn acceptComments" onClick={() => submitAction("accepted_with_comments")} type="button">
-                  <MessageSquare size={14} /> Accept with comments
-                </button>
-                <button className="actionBtn commentsOnly" onClick={() => submitAction("comments_only")} type="button">
-                  <MessageSquare size={14} /> Comments only
-                </button>
-                <button className="actionBtn danger" onClick={() => submitAction("rejected")} type="button">
-                  <X size={14} /> Reject
                 </button>
               </div>
               {isSending && <p className="sending" style={{ fontSize: '11px', margin: 0 }}>Saving...</p>}
