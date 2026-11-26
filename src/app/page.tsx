@@ -2002,11 +2002,12 @@ export default function Home() {
                     />
                   </div>
                   <div className="candidateRowMeta" title={candidate.fileName}>
-                    {[
-                      getShortQualLabel(candidate.qualification),
-                      candidate.discipline,
-                      candidate.project || "No project",
-                    ]
+                    <span
+                      className={`qualChip q-${(candidate.qualificationType || "other").toLowerCase().replace(/[^a-z]/g, "")}`}
+                    >
+                      {getShortQualLabel(candidate.qualification)}
+                    </span>
+                    {[candidate.discipline, candidate.project || "No project"]
                       .filter(Boolean)
                       .join(" · ")}
                     {userEmail === "admin@cvreview.com" && candidate.uploaderEmail && (
@@ -2141,7 +2142,7 @@ export default function Home() {
         {selected ? (
           <div className="verticalReviewLayout">
             {/* Top bar: status badge + Open / Download / Remove */}
-            <div className="cvTopBar">
+            <div className="cvTopBar" key={selected.id}>
               <div className="cvHeaderMain">
                 <div className="cvHeaderIdentity">
                   <div className="cvHeaderNameRow">

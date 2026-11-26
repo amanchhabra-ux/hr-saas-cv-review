@@ -4271,3 +4271,183 @@ body {
 .sidebarFooter { flex-direction: row !important; align-items: center !important; justify-content: space-between !important; }
 .sidebarFooter .userInfo { min-width: 0; display: flex; align-items: center; gap: 6px; }
 .sidebarFooter .logoutBtn { flex-shrink: 0; }
+
+/* ==========================================================================
+   POLISH LAYER — standard type scale, elevation, colour-coded boxes, motion
+   ========================================================================== */
+:root {
+  /* Type scale (Inter) */
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 13.5px;
+  --fs-md: 15px;
+  --fs-lg: 20px;
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgba(17, 24, 39, 0.05), 0 1px 3px rgba(17, 24, 39, 0.04);
+  --shadow-2: 0 2px 4px rgba(17, 24, 39, 0.04), 0 6px 16px -4px rgba(17, 24, 39, 0.10);
+  --shadow-3: 0 8px 24px -6px rgba(17, 24, 39, 0.16), 0 2px 6px rgba(17, 24, 39, 0.06);
+  --shadow-primary: 0 4px 14px -4px rgba(30, 64, 175, 0.55);
+  --shadow-success: 0 4px 14px -4px rgba(5, 150, 105, 0.55);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Colour-coded box tints */
+  --c-indigo-bg: #eef2ff;  --c-indigo-fg: #3730a3;  --c-indigo-bd: #c7d2fe;
+  --c-teal-bg: #f0fdfa;    --c-teal-fg: #0f766e;    --c-teal-bd: #99f6e4;
+  --c-amber-bg: #fffbeb;   --c-amber-fg: #92400e;   --c-amber-bd: #fde68a;
+  --c-violet-bg: #f5f3ff;  --c-violet-fg: #5b21b6;  --c-violet-bd: #ddd6fe;
+  --c-sky-bg: #f0f9ff;     --c-sky-fg: #075985;     --c-sky-bd: #bae6fd;
+  --c-rose-bg: #fff1f2;    --c-rose-fg: #9f1239;    --c-rose-bd: #fecdd3;
+  --c-slate-bg: #f3f4f6;   --c-slate-fg: #374151;   --c-slate-bd: #e5e7eb;
+}
+
+html, body, button, input, select, textarea {
+  font-family: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+body { font-size: var(--fs-base); font-feature-settings: "cv11", "ss01"; }
+
+/* Standard sizes */
+.brand h1 { font-size: var(--fs-md); font-weight: 700; letter-spacing: -0.01em; }
+.brand p, .candidateRowMeta, .cvHeaderContact, .userSessionEmail { font-size: var(--fs-sm); }
+.candidateRowName { font-size: var(--fs-base); }
+.editableNameInput { font-size: var(--fs-lg) !important; }
+.filterStatusTab, .qualFilterPill, .viewTab, .docBtn, .actionBtn, .headerPrimaryBtn { font-size: var(--fs-sm) !important; }
+.actionBtn, .headerPrimaryBtn { font-size: 13px !important; }
+
+/* ---------- Elevation ---------- */
+.sidebar { box-shadow: 1px 0 0 var(--line), 4px 0 24px -12px rgba(17, 24, 39, 0.08); border-right: 0; position: relative; z-index: 2; }
+.verticalReviewLayout { box-shadow: var(--shadow-2); border-color: #e5e7eb; }
+.metric { box-shadow: var(--shadow-1) !important; }
+.search, .projectSelect, .addProjectBtn, .removeProjectBtnTop { box-shadow: var(--shadow-1) !important; }
+.uploadBox { box-shadow: var(--shadow-1); background: linear-gradient(180deg, #ffffff, #f8fafc); }
+.uploadBox > svg { background: linear-gradient(135deg, #e0e7ff, #eef2ff); box-shadow: inset 0 0 0 1px #c7d2fe; }
+.brandMark { background: linear-gradient(135deg, #1e40af, #3b5bdb) !important; box-shadow: var(--shadow-primary) !important; }
+.headerIconBtn { box-shadow: var(--shadow-1); }
+.headerPrimaryBtn { background: linear-gradient(180deg, #2447c0, #1e40af); box-shadow: var(--shadow-primary); }
+.actionBtn { box-shadow: var(--shadow-1) !important; }
+.actionBtn.accept { background: linear-gradient(180deg, #0aa173, #059669) !important; box-shadow: var(--shadow-success) !important; }
+.candidateRow.active { box-shadow: inset 3px 0 0 var(--primary), var(--shadow-1) !important; background: linear-gradient(90deg, #eef2ff, #f5f7ff) !important; }
+.commModalCard { box-shadow: 0 24px 64px -16px rgba(17, 24, 39, 0.35) !important; }
+.tagDropdown { box-shadow: var(--shadow-3) !important; }
+.toast { box-shadow: var(--shadow-3) !important; }
+
+/* ---------- Colour-coded boxes ---------- */
+/* Queue: qualification chip */
+.candidateRowMeta { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.qualChip {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--c-slate-bd);
+  background: var(--c-slate-bg);
+  color: var(--c-slate-fg);
+}
+.qualChip.q-degree { background: var(--c-indigo-bg); color: var(--c-indigo-fg); border-color: var(--c-indigo-bd); }
+.qualChip.q-postgraduate { background: var(--c-violet-bg); color: var(--c-violet-fg); border-color: var(--c-violet-bd); }
+.qualChip.q-diploma { background: var(--c-amber-bg); color: var(--c-amber-fg); border-color: var(--c-amber-bd); }
+.qualChip.q-iti { background: var(--c-teal-bg); color: var(--c-teal-fg); border-color: var(--c-teal-bd); }
+.qualChip.q-highschool { background: var(--c-sky-bg); color: var(--c-sky-fg); border-color: var(--c-sky-bd); }
+
+/* Header tag row: each type of tag has its own tint */
+.cvHeaderTags .tagEditorBtn,
+.cvHeaderTags .candidateProjectSelect { border-width: 1px !important; border-style: solid !important; transition: all .18s var(--ease) !important; }
+.cvHeaderTags .qualBadge.tagEditorBtn { background: var(--c-indigo-bg) !important; color: var(--c-indigo-fg) !important; border-color: var(--c-indigo-bd) !important; }
+.cvHeaderTags .qualBadge.tagEditorBtn svg { color: var(--c-indigo-fg) !important; }
+.cvHeaderTags .tagEditorBtn:not(.qualBadge) { background: var(--c-teal-bg) !important; color: var(--c-teal-fg) !important; border-color: var(--c-teal-bd) !important; }
+.cvHeaderTags .tagEditorBtn:not(.qualBadge) svg { color: var(--c-teal-fg) !important; }
+.cvHeaderTags .candidateProjectSelect { background-color: var(--c-amber-bg) !important; color: var(--c-amber-fg) !important; border-color: var(--c-amber-bd) !important; }
+.cvHeaderTags .candidateProjectSelect[title="Assign Industry"] { background-color: var(--c-violet-bg) !important; color: var(--c-violet-fg) !important; border-color: var(--c-violet-bd) !important; }
+.cvHeaderTags .tagEditorBtn:hover,
+.cvHeaderTags .candidateProjectSelect:hover { transform: translateY(-1px); box-shadow: var(--shadow-1); filter: saturate(1.15); }
+
+/* Status tabs: count in its status colour */
+.filterStatusTab:nth-child(2) .statusCountBadge { color: #6b7280 !important; }
+.filterStatusTab:nth-child(3) .statusCountBadge { color: #059669 !important; }
+.filterStatusTab:nth-child(4) .statusCountBadge { color: #dc2626 !important; }
+.filterStatusTab .statusCountBadge { font-weight: 600 !important; }
+
+/* Contact line icons in soft boxes */
+.cvHeaderContact svg {
+  box-sizing: content-box;
+  padding: 3px;
+  border-radius: 5px;
+  background: var(--c-slate-bg);
+  color: #6b7280 !important;
+}
+
+/* Status pill with a dot */
+.statusPill { display: inline-flex !important; align-items: center; gap: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04); }
+.statusPill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
+.statusPill.pending::before { animation: pulseDot 1.8s ease-in-out infinite; }
+
+/* Reviewed counter: progress feel */
+.metric { gap: 6px !important; }
+
+/* ---------- Motion ---------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes slideUp { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes pulseDot { 0%, 100% { opacity: .85; } 50% { opacity: .3; } }
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+
+/* Page entrance */
+.sidebar > * { animation: fadeUp .35s var(--ease) both; }
+.sidebar > *:nth-child(2) { animation-delay: .03s; }
+.sidebar > *:nth-child(3) { animation-delay: .06s; }
+.sidebar > *:nth-child(4) { animation-delay: .09s; }
+.sidebar > *:nth-child(5) { animation-delay: .12s; }
+.sidebar > *:nth-child(6) { animation-delay: .15s; }
+.verticalReviewLayout { animation: fadeUp .4s var(--ease) both; }
+
+/* Candidate list: first rows stagger in, hover nudges */
+.queue .candidateRow { animation: fadeUp .3s var(--ease) both; }
+.queue .candidateRow:nth-child(1) { animation-delay: .02s; }
+.queue .candidateRow:nth-child(2) { animation-delay: .04s; }
+.queue .candidateRow:nth-child(3) { animation-delay: .06s; }
+.queue .candidateRow:nth-child(4) { animation-delay: .08s; }
+.queue .candidateRow:nth-child(5) { animation-delay: .10s; }
+.queue .candidateRow:nth-child(6) { animation-delay: .12s; }
+.queue .candidateRow:nth-child(7) { animation-delay: .14s; }
+.queue .candidateRow:nth-child(8) { animation-delay: .16s; }
+.candidateRow { transition: background .18s var(--ease), box-shadow .18s var(--ease), transform .18s var(--ease) !important; }
+.candidateRow:hover:not(.active) { transform: translateX(2px) !important; }
+.candidateAvatar { transition: transform .2s var(--ease); }
+.candidateRow:hover .candidateAvatar, .candidateRow.active .candidateAvatar { transform: scale(1.06); }
+
+/* Header re-animates when switching candidate (keyed on candidate id) */
+.cvTopBar { animation: fadeIn .28s var(--ease) both; }
+.cvTopBar .cvHeaderNameRow { animation: fadeUp .3s var(--ease) both; }
+.cvTopBar .cvHeaderContact { animation: fadeUp .3s var(--ease) .04s both; }
+.cvTopBar .cvHeaderTags { animation: fadeUp .3s var(--ease) .08s both; }
+
+/* Buttons: lift on hover, press on click */
+.headerIconBtn, .headerPrimaryBtn, .actionBtn, .docBtn, .addProjectBtn, .logoutBtn, .qualFilterPill, .filterStatusTab, .viewTab, .commModalBtn {
+  transition: transform .15s var(--ease), box-shadow .15s var(--ease), background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease) !important;
+}
+.headerIconBtn:hover, .headerPrimaryBtn:hover, .actionBtn:hover, .docBtn:hover, .qualFilterPill:hover, .commModalBtn:hover { transform: translateY(-1px) !important; }
+.headerIconBtn:hover, .docBtn:hover, .actionBtn:hover { box-shadow: var(--shadow-2) !important; }
+.headerPrimaryBtn:hover { box-shadow: 0 8px 20px -6px rgba(30, 64, 175, .6); }
+.actionBtn.accept:hover { box-shadow: 0 8px 20px -6px rgba(5, 150, 105, .6) !important; }
+.headerIconBtn:active, .headerPrimaryBtn:active, .actionBtn:active, .docBtn:active, .qualFilterPill:active, .commModalBtn:active { transform: translateY(0) scale(.97) !important; }
+.uploadBox { transition: all .2s var(--ease); }
+.uploadBox:hover { transform: translateY(-1px); box-shadow: var(--shadow-2); }
+.uploadBox:hover > svg { animation: popIn .35s var(--ease); }
+
+/* Inputs: smooth focus ring */
+.search, .projectSelect, .compactCommentTextarea, .commInput, .commTextarea { transition: border-color .15s var(--ease), box-shadow .15s var(--ease), background .15s var(--ease) !important; }
+
+/* Modals, dropdowns, toasts */
+.commModalOverlay { animation: fadeIn .2s ease both; backdrop-filter: blur(3px); background: rgba(17, 24, 39, .35) !important; }
+.commModalCard { animation: popIn .28s var(--ease) both; }
+.tagDropdown, .projectManagerBox { animation: popIn .18s var(--ease) both; transform-origin: top left; }
+.toast { animation: slideUp .3s var(--ease) both; }
+.floatingCommentBubble { animation: popIn .3s var(--ease) both; }
+
+/* Loading shimmer helper for placeholders */
+.skeleton { background: linear-gradient(90deg, #f1f3f6 25%, #e7e9ee 37%, #f1f3f6 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
